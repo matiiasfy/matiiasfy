@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="matiiasfy — Dev Backend &amp; Full-stack">
+  <title>matiiasfy — Dev Backend &amp; Full-stack</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset=".55" stop-color="#110c26"/>
+      <stop offset="1" stop-color="#1b0a2c"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".5" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#67e8f9">
+        <animate attributeName="stop-color" values="#67e8f9;#f0abfc;#67e8f9" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="glyph" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx=".5" cy=".45" r=".75">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask"><rect width="1200" height="340" fill="url(#fade)"/></mask>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <clipPath id="card"><rect width="1200" height="340" rx="26"/></clipPath>
+    <style>
+      .hello { font: 500 22px 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #a5b4fc; letter-spacing: 3px; }
+      .name  { font: 800 104px 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; fill: url(#title); letter-spacing: -2px; }
+      .type  { font: 500 28px 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #e2e8f0; }
+      .prompt { font: 700 28px 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #22d3ee; }
+      .cursor { fill: #22d3ee; }
+      .tag   { font: 600 15px 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; fill: #94a3b8; letter-spacing: 2px; }
+      .fadein { animation: up .9s cubic-bezier(.2,.7,.2,1) both; }
+      .d1 { animation-delay: .15s; } .d2 { animation-delay: .35s; } .d3 { animation-delay: .55s; }
+      @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fadein { animation: none; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <g filter="url(#blur)" opacity=".75">
+      <circle r="190" fill="#7c3aed">
+        <animate attributeName="cx" values="980;860;1010;980" dur="18s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="60;150;110;60" dur="18s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="150" fill="#0891b2">
+        <animate attributeName="cx" values="1120;1000;1140;1120" dur="14s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="300;240;200;300" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="130" fill="#db2777" opacity=".7">
+        <animate attributeName="cx" values="120;260;160;120" dur="20s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="360;330;390;360" dur="20s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <rect width="1200" height="340" fill="url(#grid)" mask="url(#gridMask)"/>
+
+    <!-- barra de janela -->
+    <g transform="translate(36 34)">
+      <circle r="7" fill="#ff5f57"/><circle cx="24" r="7" fill="#febc2e"/><circle cx="48" r="7" fill="#28c840"/>
+    </g>
+    <text x="1164" y="40" text-anchor="end" class="tag">~/matiiasfy</text>
+
+    <!-- símbolo decorativo -->
+    <g transform="translate(985 182)" opacity=".9">
+      <animateTransform attributeName="transform" type="translate" values="985 182;985 170;985 182" dur="6s" repeatCount="indefinite"/>
+      <g fill="none" stroke="url(#glyph)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-70 -55 L-130 0 L-70 55"/>
+        <path d="M70 -55 L130 0 L70 55"/>
+        <path d="M28 -78 L-28 78"/>
+      </g>
+    </g>
+
+    <text x="80" y="104" class="hello fadein">olá, eu sou</text>
+    <text x="74" y="202" class="name fadein d1">matiiasfy</text>
+    <g class="fadein d2">
+      <text x="80" y="262" class="prompt">❯</text>
+      <clipPath id="tc0"><rect x="116" y="228" height="48" width="0"><animate attributeName="width" dur="20.55s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00365;0.0073;0.01095;0.0146;0.01825;0.0219;0.02555;0.0292;0.03285;0.0365;0.04015;0.0438;0.04745;0.05109;0.05474;0.05839;0.06204;0.06569;0.06934;0.07299;0.07664;0.08029;0.08394;0.17518;0.17664;0.1781;0.17956;0.18102;0.18248;0.18394;0.1854;0.18686;0.18832;0.18978;0.19124;0.1927;0.19416;0.19562;0.19708;0.19854;0.2;0.20146;0.20292;0.20438;0.20584;0.2073;0.20876" values="16.8;33.6;50.4;67.2;84;100.8;117.6;134.4;151.2;168;184.8;201.6;218.4;235.2;252;268.8;285.6;302.4;319.2;336;352.8;369.6;386.4;403.2;386.4;369.6;352.8;336;319.2;302.4;285.6;268.8;252;235.2;218.4;201.6;184.8;168;151.2;134.4;117.6;100.8;84;67.2;50.4;33.6;16.8;0"/></rect></clipPath><text x="116" y="262" clip-path="url(#tc0)" class="type" textLength="403.2" lengthAdjust="spacingAndGlyphs">Dev Backend &amp; Full-stack</text><clipPath id="tc1"><rect x="116" y="228" height="48" width="0"><animate attributeName="width" dur="20.55s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.23212;0.23577;0.23942;0.24307;0.24672;0.25036;0.25401;0.25766;0.26131;0.26496;0.26861;0.27226;0.27591;0.27956;0.28321;0.28686;0.29051;0.29416;0.29781;0.30146;0.30511;0.30876;0.31241;0.31606;0.31971;0.32336;0.32701;0.33066;0.33431;0.33796;0.34161;0.34526;0.4365;0.43796;0.43942;0.44088;0.44234;0.4438;0.44526;0.44672;0.44818;0.44964;0.45109;0.45255;0.45401;0.45547;0.45693;0.45839;0.45985;0.46131;0.46277;0.46423;0.46569;0.46715;0.46861;0.47007;0.47153;0.47299;0.47445;0.47591;0.47737;0.47883;0.48029;0.48175" values="0;16.8;33.6;50.4;67.2;84;100.8;117.6;134.4;151.2;168;184.8;201.6;218.4;235.2;252;268.8;285.6;302.4;319.2;336;352.8;369.6;386.4;403.2;420;436.8;453.6;470.4;487.2;504;520.8;537.6;520.8;504;487.2;470.4;453.6;436.8;420;403.2;386.4;369.6;352.8;336;319.2;302.4;285.6;268.8;252;235.2;218.4;201.6;184.8;168;151.2;134.4;117.6;100.8;84;67.2;50.4;33.6;16.8;0"/></rect></clipPath><text x="116" y="262" clip-path="url(#tc1)" class="type" textLength="537.6" lengthAdjust="spacingAndGlyphs">JavaScript · TypeScript · Python</text><clipPath id="tc2"><rect x="116" y="228" height="48" width="0"><animate attributeName="width" dur="20.55s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.50511;0.50876;0.51241;0.51606;0.51971;0.52336;0.52701;0.53066;0.53431;0.53796;0.54161;0.54526;0.54891;0.55255;0.5562;0.55985;0.5635;0.56715;0.5708;0.57445;0.5781;0.58175;0.5854;0.58905;0.5927;0.59635;0.6;0.69124;0.6927;0.69416;0.69562;0.69708;0.69854;0.7;0.70146;0.70292;0.70438;0.70584;0.7073;0.70876;0.71022;0.71168;0.71314;0.7146;0.71606;0.71752;0.71898;0.72044;0.7219;0.72336;0.72482;0.72628;0.72774;0.7292" values="0;16.8;33.6;50.4;67.2;84;100.8;117.6;134.4;151.2;168;184.8;201.6;218.4;235.2;252;268.8;285.6;302.4;319.2;336;352.8;369.6;386.4;403.2;420;436.8;453.6;436.8;420;403.2;386.4;369.6;352.8;336;319.2;302.4;285.6;268.8;252;235.2;218.4;201.6;184.8;168;151.2;134.4;117.6;100.8;84;67.2;50.4;33.6;16.8;0"/></rect></clipPath><text x="116" y="262" clip-path="url(#tc2)" class="type" textLength="453.6" lengthAdjust="spacingAndGlyphs">construindo APIs e apps web</text><clipPath id="tc3"><rect x="116" y="228" height="48" width="0"><animate attributeName="width" dur="20.55s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.75255;0.7562;0.75985;0.7635;0.76715;0.7708;0.77445;0.7781;0.78175;0.7854;0.78905;0.7927;0.79635;0.8;0.80365;0.8073;0.81095;0.8146;0.81825;0.8219;0.82555;0.8292;0.83285;0.8365;0.84015;0.8438;0.84745;0.93869;0.94015;0.94161;0.94307;0.94453;0.94599;0.94745;0.94891;0.95036;0.95182;0.95328;0.95474;0.9562;0.95766;0.95912;0.96058;0.96204;0.9635;0.96496;0.96642;0.96788;0.96934;0.9708;0.97226;0.97372;0.97518;0.97664" values="0;16.8;33.6;50.4;67.2;84;100.8;117.6;134.4;151.2;168;184.8;201.6;218.4;235.2;252;268.8;285.6;302.4;319.2;336;352.8;369.6;386.4;403.2;420;436.8;453.6;436.8;420;403.2;386.4;369.6;352.8;336;319.2;302.4;285.6;268.8;252;235.2;218.4;201.6;184.8;168;151.2;134.4;117.6;100.8;84;67.2;50.4;33.6;16.8;0"/></rect></clipPath><text x="116" y="262" clip-path="url(#tc3)" class="type" textLength="453.6" lengthAdjust="spacingAndGlyphs">sempre aprendendo algo novo</text>
+      <rect class="cursor" x="118" y="238" width="3" height="30" rx="1.5"><animate attributeName="x" dur="20.55s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.00365;0.0073;0.01095;0.0146;0.01825;0.0219;0.02555;0.0292;0.03285;0.0365;0.04015;0.0438;0.04745;0.05109;0.05474;0.05839;0.06204;0.06569;0.06934;0.07299;0.07664;0.08029;0.08394;0.17518;0.17664;0.1781;0.17956;0.18102;0.18248;0.18394;0.1854;0.18686;0.18832;0.18978;0.19124;0.1927;0.19416;0.19562;0.19708;0.19854;0.2;0.20146;0.20292;0.20438;0.20584;0.2073;0.20876;0.23212;0.23577;0.23942;0.24307;0.24672;0.25036;0.25401;0.25766;0.26131;0.26496;0.26861;0.27226;0.27591;0.27956;0.28321;0.28686;0.29051;0.29416;0.29781;0.30146;0.30511;0.30876;0.31241;0.31606;0.31971;0.32336;0.32701;0.33066;0.33431;0.33796;0.34161;0.34526;0.4365;0.43796;0.43942;0.44088;0.44234;0.4438;0.44526;0.44672;0.44818;0.44964;0.45109;0.45255;0.45401;0.45547;0.45693;0.45839;0.45985;0.46131;0.46277;0.46423;0.46569;0.46715;0.46861;0.47007;0.47153;0.47299;0.47445;0.47591;0.47737;0.47883;0.48029;0.48175;0.50511;0.50876;0.51241;0.51606;0.51971;0.52336;0.52701;0.53066;0.53431;0.53796;0.54161;0.54526;0.54891;0.55255;0.5562;0.55985;0.5635;0.56715;0.5708;0.57445;0.5781;0.58175;0.5854;0.58905;0.5927;0.59635;0.6;0.69124;0.6927;0.69416;0.69562;0.69708;0.69854;0.7;0.70146;0.70292;0.70438;0.70584;0.7073;0.70876;0.71022;0.71168;0.71314;0.7146;0.71606;0.71752;0.71898;0.72044;0.7219;0.72336;0.72482;0.72628;0.72774;0.7292;0.75255;0.7562;0.75985;0.7635;0.76715;0.7708;0.77445;0.7781;0.78175;0.7854;0.78905;0.7927;0.79635;0.8;0.80365;0.8073;0.81095;0.8146;0.81825;0.8219;0.82555;0.8292;0.83285;0.8365;0.84015;0.8438;0.84745;0.93869;0.94015;0.94161;0.94307;0.94453;0.94599;0.94745;0.94891;0.95036;0.95182;0.95328;0.95474;0.9562;0.95766;0.95912;0.96058;0.96204;0.9635;0.96496;0.96642;0.96788;0.96934;0.9708;0.97226;0.97372;0.97518;0.97664" values="134.8;151.6;168.4;185.2;202;218.8;235.6;252.4;269.2;286;302.8;319.6;336.4;353.2;370;386.8;403.6;420.4;437.2;454;470.8;487.6;504.4;521.2;504.4;487.6;470.8;454;437.2;420.4;403.6;386.8;370;353.2;336.4;319.6;302.8;286;269.2;252.4;235.6;218.8;202;185.2;168.4;151.6;134.8;118;134.8;151.6;168.4;185.2;202;218.8;235.6;252.4;269.2;286;302.8;319.6;336.4;353.2;370;386.8;403.6;420.4;437.2;454;470.8;487.6;504.4;521.2;538;554.8;571.6;588.4;605.2;622;638.8;655.6;638.8;622;605.2;588.4;571.6;554.8;538;521.2;504.4;487.6;470.8;454;437.2;420.4;403.6;386.8;370;353.2;336.4;319.6;302.8;286;269.2;252.4;235.6;218.8;202;185.2;168.4;151.6;134.8;118;134.8;151.6;168.4;185.2;202;218.8;235.6;252.4;269.2;286;302.8;319.6;336.4;353.2;370;386.8;403.6;420.4;437.2;454;470.8;487.6;504.4;521.2;538;554.8;571.6;554.8;538;521.2;504.4;487.6;470.8;454;437.2;420.4;403.6;386.8;370;353.2;336.4;319.6;302.8;286;269.2;252.4;235.6;218.8;202;185.2;168.4;151.6;134.8;118;134.8;151.6;168.4;185.2;202;218.8;235.6;252.4;269.2;286;302.8;319.6;336.4;353.2;370;386.8;403.6;420.4;437.2;454;470.8;487.6;504.4;521.2;538;554.8;571.6;554.8;538;521.2;504.4;487.6;470.8;454;437.2;420.4;403.6;386.8;370;353.2;336.4;319.6;302.8;286;269.2;252.4;235.6;218.8;202;185.2;168.4;151.6;134.8;118"/><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="339" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+</svg>

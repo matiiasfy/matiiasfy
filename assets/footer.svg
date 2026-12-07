@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" role="img" aria-label="obrigado pela visita">
+  <title>obrigado pela visita</title>
+  <defs>
+    <linearGradient id="fw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#fw)" opacity=".45" d="M0 120 L0 66.0 C150.0 66.0 150.0 38.0 300.0 38.0 C450.0 38.0 450.0 66.0 600.0 66.0 C750.0 66.0 750.0 38.0 900.0 38.0 C1050.0 38.0 1050.0 66.0 1200.0 66.0 L1200 120 Z">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 120 L0 66.0 C150.0 66.0 150.0 38.0 300.0 38.0 C450.0 38.0 450.0 66.0 600.0 66.0 C750.0 66.0 750.0 38.0 900.0 38.0 C1050.0 38.0 1050.0 66.0 1200.0 66.0 L1200 120 Z;M0 120 L0 38.0 C150.0 38.0 150.0 66.0 300.0 66.0 C450.0 66.0 450.0 38.0 600.0 38.0 C750.0 38.0 750.0 66.0 900.0 66.0 C1050.0 66.0 1050.0 38.0 1200.0 38.0 L1200 120 Z;M0 120 L0 66.0 C150.0 66.0 150.0 38.0 300.0 38.0 C450.0 38.0 450.0 66.0 600.0 66.0 C750.0 66.0 750.0 38.0 900.0 38.0 C1050.0 38.0 1050.0 66.0 1200.0 66.0 L1200 120 Z"/>
+  </path>
+  <path fill="url(#fw)" d="M0 120 L0 60.0 C150.0 60.0 150.0 80.0 300.0 80.0 C450.0 80.0 450.0 60.0 600.0 60.0 C750.0 60.0 750.0 80.0 900.0 80.0 C1050.0 80.0 1050.0 60.0 1200.0 60.0 L1200 120 Z">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M0 120 L0 60.0 C150.0 60.0 150.0 80.0 300.0 80.0 C450.0 80.0 450.0 60.0 600.0 60.0 C750.0 60.0 750.0 80.0 900.0 80.0 C1050.0 80.0 1050.0 60.0 1200.0 60.0 L1200 120 Z;M0 120 L0 80.0 C150.0 80.0 150.0 60.0 300.0 60.0 C450.0 60.0 450.0 80.0 600.0 80.0 C750.0 80.0 750.0 60.0 900.0 60.0 C1050.0 60.0 1050.0 80.0 1200.0 80.0 L1200 120 Z;M0 120 L0 60.0 C150.0 60.0 150.0 80.0 300.0 80.0 C450.0 80.0 450.0 60.0 600.0 60.0 C750.0 60.0 750.0 80.0 900.0 80.0 C1050.0 80.0 1050.0 60.0 1200.0 60.0 L1200 120 Z"/>
+  </path>
+  <text x="600.0" y="104" text-anchor="middle" fill="#ffffff" style="font: 600 18px 'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; letter-spacing: 3px;">obrigado pela visita ✦</text>
+</svg>
