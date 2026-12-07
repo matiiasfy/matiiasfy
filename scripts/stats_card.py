@@ -21,6 +21,7 @@ query($login: String!) {
                  orderBy: {field: PUSHED_AT, direction: DESC}) {
       totalCount
       nodes {
+        name
         stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
@@ -70,6 +71,8 @@ def summarize(user: dict, today: dt.date) -> dict:
 
     langs: dict[str, list] = {}
     for n in repos["nodes"]:
+        if n.get("name", "").lower() == user["login"].lower():
+            continue  # o repositório do perfil não conta nas linguagens
         for e in n["languages"]["edges"]:
             name = e["node"]["name"]
             entry = langs.setdefault(name, [0, e["node"]["color"] or "#8b949e"])
