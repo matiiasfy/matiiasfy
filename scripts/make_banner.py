@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Gera assets/banner.svg e assets/footer.svg.
-
-Para mudar os textos do banner, edite NAME, GREETING e LINES abaixo e rode:
-    python3 scripts/make_banner.py
-"""
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -15,29 +10,35 @@ LINES = [
     "construindo APIs e apps web",
     "sempre aprendendo algo novo",
 ]
+FOOTER_TEXT = "obrigado pela visita"
 
 W, H = 1200, 340
 MONO = "'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace"
 SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
 
-# Linha que "digita": posição e métricas (textLength fixa a largura em qualquer fonte)
 TYPE_X, TYPE_Y, TYPE_SIZE = 116, 262, 28
 CHAR_W = TYPE_SIZE * 0.6
 T_TYPE, T_HOLD, T_DEL, T_GAP = 0.075, 1.8, 0.03, 0.45
+
+SPARKLES = (
+    '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966'
+    'l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594'
+    'l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>'
+    '<path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>'
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def typing_timeline():
-    """Lista de eventos (tempo, índice da linha, nº de caracteres visíveis)."""
     events, t = [], 0.0
     for i, line in enumerate(LINES):
         n = len(line)
-        for k in range(1, n + 1):  # digitando
+        for k in range(1, n + 1):
             events.append((t, i, k))
             t += T_TYPE
         t += T_HOLD
-        for k in range(n - 1, -1, -1):  # apagando
+        for k in range(n - 1, -1, -1):
             events.append((t, i, k))
             t += T_DEL
         t += T_GAP
@@ -45,7 +46,6 @@ def typing_timeline():
 
 
 def discrete_anim(attr, points, total, base=0.0):
-    """<animate> discreto a partir de [(tempo, valor)] já ordenados."""
     times, values = [0.0], [base]
     for tm, v in points:
         frac = round(tm / total, 5)
@@ -114,7 +114,6 @@ def banner():
       .hello {{ font: 500 22px {MONO}; fill: #a5b4fc; letter-spacing: 3px; }}
       .name  {{ font: 800 104px {SANS}; fill: url(#title); letter-spacing: -2px; }}
       .type  {{ font: 500 {TYPE_SIZE}px {MONO}; fill: #e2e8f0; }}
-      .prompt {{ font: 700 {TYPE_SIZE}px {MONO}; fill: #22d3ee; }}
       .cursor {{ fill: #22d3ee; }}
       .tag   {{ font: 600 15px {MONO}; fill: #94a3b8; letter-spacing: 2px; }}
       .fadein {{ animation: up .9s cubic-bezier(.2,.7,.2,1) both; }}
@@ -142,13 +141,11 @@ def banner():
     </g>
     <rect width="{W}" height="{H}" fill="url(#grid)" mask="url(#gridMask)"/>
 
-    <!-- barra de janela -->
     <g transform="translate(36 34)">
       <circle r="7" fill="#ff5f57"/><circle cx="24" r="7" fill="#febc2e"/><circle cx="48" r="7" fill="#28c840"/>
     </g>
     <text x="{W - 36}" y="40" text-anchor="end" class="tag">~/{escape(NAME)}</text>
 
-    <!-- símbolo decorativo -->
     <g transform="translate(985 182)" opacity=".9">
       <animateTransform attributeName="transform" type="translate" values="985 182;985 170;985 182" dur="6s" repeatCount="indefinite"/>
       <g fill="none" stroke="url(#glyph)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
@@ -161,7 +158,7 @@ def banner():
     <text x="80" y="104" class="hello fadein">{escape(GREETING)}</text>
     <text x="74" y="202" class="name fadein d1">{escape(NAME)}</text>
     <g class="fadein d2">
-      <text x="80" y="{TYPE_Y}" class="prompt">❯</text>
+      <g transform="translate(74 {TYPE_Y - 25}) scale(1.25)" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
       {"".join(typed)}
       {cursor}
     </g>
@@ -175,7 +172,6 @@ def footer():
     w, h = 1200, 120
 
     def wave(y, amp, phase):
-        # caminho de onda suave que cobre a largura toda
         pts = []
         step = w / 4
         for i in range(5):
@@ -190,8 +186,11 @@ def footer():
 
     a1, b1 = wave(52, 14, 0), wave(52, 14, 1)
     a2, b2 = wave(70, 10, 1), wave(70, 10, 0)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="obrigado pela visita">
-  <title>obrigado pela visita</title>
+    text_w = len(FOOTER_TEXT) * 14
+    icon = 18
+    start = (w - (text_w + 12 + icon)) / 2
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(FOOTER_TEXT)}">
+  <title>{escape(FOOTER_TEXT)}</title>
   <defs>
     <linearGradient id="fw" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#db2777"/><stop offset="1" stop-color="#0891b2"/>
@@ -203,7 +202,8 @@ def footer():
   <path fill="url(#fw)" d="{a2}">
     <animate attributeName="d" dur="7s" repeatCount="indefinite" values="{a2};{b2};{a2}"/>
   </path>
-  <text x="{w / 2}" y="104" text-anchor="middle" fill="#ffffff" style="font: 600 18px {MONO}; letter-spacing: 3px;">obrigado pela visita ✦</text>
+  <text x="{start:.1f}" y="104" fill="#ffffff" textLength="{text_w:.1f}" lengthAdjust="spacingAndGlyphs" style="font: 600 18px {MONO};">{escape(FOOTER_TEXT)}</text>
+  <g transform="translate({start + text_w + 12:.1f} 88) scale({icon / 24})" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{SPARKLES}</g>
 </svg>
 """
 

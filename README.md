@@ -2,11 +2,11 @@
   <img src="./assets/banner.svg" alt="matiiasfy — Dev Backend & Full-stack" width="100%" />
 </p>
 
-<h3 align="center">👋 Olá! Sou dev Backend / Full-stack</h3>
+<h3 align="center"><img src="./assets/icons/hand.svg" width="22" height="22" alt="" /> Olá! Sou dev Backend / Full-stack</h3>
 
 <p align="center">
   Construo APIs e aplicações web com <b>JavaScript</b>, <b>TypeScript</b> e <b>Python</b>.<br/>
-  Sempre aprendendo algo novo a cada projeto 🚀
+  Sempre aprendendo algo novo a cada projeto <img src="./assets/icons/rocket.svg" width="16" height="16" alt="" />
 </p>
 
 <br/>
@@ -17,11 +17,11 @@ const matiiasfy = {
   languages: ["TypeScript", "JavaScript", "Python"],
   web: ["HTML", "CSS", "Node.js"],
   focus: ["APIs", "aplicações web"],
-  status: "sempre aprendendo 🌱",
+  status: "sempre aprendendo",
 };
 ```
 
-## 🛠️ Tecnologias
+## <img src="./assets/icons/layers.svg" width="24" height="24" alt="" /> Tecnologias
 
 <p align="center">
   <a href="https://skillicons.dev">
@@ -29,7 +29,7 @@ const matiiasfy = {
   </a>
 </p>
 
-## 📊 Estatísticas
+## <img src="./assets/icons/chart-column.svg" width="24" height="24" alt="" /> Estatísticas
 
 <p align="center">
   <picture>
@@ -39,7 +39,7 @@ const matiiasfy = {
   </picture>
 </p>
 
-## 🐍 Atividade
+## <img src="./assets/icons/activity.svg" width="24" height="24" alt="" /> Atividade
 
 <p align="center">
   <picture>

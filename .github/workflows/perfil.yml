@@ -1,11 +1,9 @@
 name: Atualizar perfil
 
-# Gera a cobrinha de contribuições e o card de estatísticas
-# e publica os SVGs no branch "output" (usado pelo README).
 on:
   schedule:
-    - cron: "17 */12 * * *" # a cada 12 horas
-  workflow_dispatch: # botão "Run workflow" na aba Actions
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
   push:
     branches: [main]
 

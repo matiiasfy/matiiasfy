@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""Gera os cards de estatísticas (stats.svg e stats-dark.svg) a partir da API do GitHub.
-
-Roda no GitHub Actions (veja .github/workflows/perfil.yml) usando o GITHUB_TOKEN.
-Teste local, sem internet:  python3 scripts/stats_card.py --user matiiasfy --sample dados.json --out dist
-"""
 import argparse
 import datetime as dt
 import json
@@ -40,12 +35,33 @@ query($login: String!) {
 
 THEMES = {
     "light": dict(bg1="#ffffff", bg2="#f6f8fa", border="#d0d7de", text="#1f2328", muted="#59636e",
-                  accent="#7c3aed", accent2="#0891b2", tile="#f6f8fa", track="#eaeef2"),
+                  accent="#7c3aed", accent2="#0891b2", tile="#f6f8fa", track="#eaeef2", star="#bf8700"),
     "dark": dict(bg1="#0b0f1a", bg2="#150f2b", border="#30363d", text="#e6edf3", muted="#8b949e",
-                 accent="#a78bfa", accent2="#22d3ee", tile="rgba(255,255,255,.05)", track="rgba(255,255,255,.08)"),
+                 accent="#a78bfa", accent2="#22d3ee", tile="rgba(255,255,255,.05)",
+                 track="rgba(255,255,255,.08)", star="#e3b341"),
 }
 SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'SF Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace"
+
+STAR = (
+    '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 '
+    '.294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 '
+    '0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 '
+    '.294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>'
+)
+SPARKLES = (
+    '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966'
+    'l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594'
+    'l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>'
+    '<path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>'
+)
+
+
+def icon(shapes: str, x: float, y: float, size: float, stroke: str) -> str:
+    return (
+        f'<g transform="translate({x} {y}) scale({size / 24:g})" fill="none" stroke="{stroke}" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{shapes}</g>'
+    )
 
 
 def fetch(login: str) -> dict:
@@ -72,7 +88,7 @@ def summarize(user: dict, today: dt.date) -> dict:
     langs: dict[str, list] = {}
     for n in repos["nodes"]:
         if n.get("name", "").lower() == user["login"].lower():
-            continue  # o repositório do perfil não conta nas linguagens
+            continue
         for e in n["languages"]["edges"]:
             name = e["node"]["name"]
             entry = langs.setdefault(name, [0, e["node"]["color"] or "#8b949e"])
@@ -95,7 +111,7 @@ def summarize(user: dict, today: dt.date) -> dict:
 
     current = 0
     seq = list(reversed(days))
-    if seq and seq[0][1] == 0:  # o dia de hoje ainda não acabou
+    if seq and seq[0][1] == 0:
         seq = seq[1:]
     for _, c in seq:
         if c == 0:
@@ -118,31 +134,36 @@ def card(s: dict, login: str, theme: str) -> str:
         ("Contribuições", "no último ano", s["contrib"], t["accent"]),
         ("Sequência atual", "dias seguidos", s["current"], t["accent2"]),
         ("Maior sequência", "dias seguidos", s["longest"], t["accent"]),
-        ("Repositórios", f"públicos · ★ {fmt(s['stars'])}", s["repos"], t["accent2"]),
+        ("Repositórios", "públicos", s["repos"], t["accent2"]),
     ]
     tile_svg = []
     tw, th, gap = 232, 86, 14
     for i, (label, sub, val, color) in enumerate(tiles):
         x = 28 + (i % 2) * (tw + gap)
         y = 78 + (i // 2) * (th + gap)
+        extra = ""
+        if i == 3:
+            extra = (
+                f'<text x="{x + tw - 40}" y="{y + 40}" class="stars" text-anchor="end">{fmt(s["stars"])}</text>'
+                + icon(STAR, x + tw - 36, y + 25, 18, t["star"])
+            )
         tile_svg.append(f"""
     <g class="in" style="animation-delay:{0.1 + i * 0.1:.1f}s">
       <rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="14" fill="{t['tile']}" stroke="{t['border']}" stroke-opacity=".6"/>
       <rect x="{x}" y="{y + 18}" width="4" height="{th - 36}" rx="2" fill="{color}"/>
       <text x="{x + 22}" y="{y + 44}" class="num" fill="{color}">{fmt(val)}</text>
       <text x="{x + 22}" y="{y + 66}" class="lbl">{escape(label)} <tspan class="sub">{escape(sub)}</tspan></text>
+      {extra}
     </g>""")
 
-    # Linguagens
     lx, ly, lw = 540, 78, 332
     lang_svg = [f'<text x="{lx}" y="{ly + 12}" class="h2">Linguagens mais usadas</text>']
     if s["langs"]:
-        bx, acc = lx, 0.0
+        acc = 0.0
         lang_svg.append(f'<clipPath id="bar"><rect x="{lx}" y="{ly + 30}" width="{lw}" height="12" rx="6"/></clipPath>')
         segs = []
         for name, color, frac in s["langs"]:
-            w = lw * frac
-            segs.append(f'<rect x="{bx + lw * acc:.1f}" y="{ly + 30}" width="{w + 0.5:.1f}" height="12" fill="{color}"/>')
+            segs.append(f'<rect x="{lx + lw * acc:.1f}" y="{ly + 30}" width="{lw * frac + 0.5:.1f}" height="12" fill="{color}"/>')
             acc += frac
         lang_svg.append(f'<rect x="{lx}" y="{ly + 30}" width="{lw}" height="12" rx="6" fill="{t["track"]}"/>')
         lang_svg.append(f'<g clip-path="url(#bar)" class="grow">{"".join(segs)}</g>')
@@ -156,8 +177,9 @@ def card(s: dict, login: str, theme: str) -> str:
             )
     else:
         lang_svg.append(f'<rect x="{lx}" y="{ly + 30}" width="{lw}" height="12" rx="6" fill="{t["track"]}"/>')
-        lang_svg.append(f'<text x="{lx}" y="{ly + 82}" class="lang muted">Aparece aqui assim que você</text>')
-        lang_svg.append(f'<text x="{lx}" y="{ly + 106}" class="lang muted">publicar seus primeiros repositórios ✦</text>')
+        lang_svg.append(icon(SPARKLES, lx, ly + 66, 20, t["accent"]))
+        lang_svg.append(f'<text x="{lx + 32}" y="{ly + 82}" class="lang muted">Aparece aqui assim que você</text>')
+        lang_svg.append(f'<text x="{lx + 32}" y="{ly + 106}" class="lang muted">publicar seus primeiros repositórios</text>')
 
     updated = dt.date.today().strftime("%d/%m/%Y")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Estatísticas de {escape(login)} no GitHub">
@@ -173,6 +195,7 @@ def card(s: dict, login: str, theme: str) -> str:
       .num {{ font: 800 30px {SANS}; }}
       .lbl {{ font: 600 13px {SANS}; fill: {t['text']}; }}
       .sub, .muted {{ font-weight: 400; fill: {t['muted']}; }}
+      .stars {{ font: 600 15px {SANS}; fill: {t['muted']}; }}
       .lang {{ font: 500 14px {SANS}; fill: {t['text']}; }}
       .pct {{ font: 500 13px {MONO}; fill: {t['muted']}; }}
       .foot {{ font: 400 11px {MONO}; fill: {t['muted']}; }}
@@ -198,7 +221,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True)
     ap.add_argument("--out", default="dist")
-    ap.add_argument("--sample", help="JSON com o objeto 'user' (para testar sem a API)")
+    ap.add_argument("--sample")
     a = ap.parse_args()
 
     user = json.loads(Path(a.sample).read_text()) if a.sample else fetch(a.user)
